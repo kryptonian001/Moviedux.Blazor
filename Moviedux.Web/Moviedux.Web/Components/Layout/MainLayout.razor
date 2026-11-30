@@ -1,0 +1,74 @@
+﻿@inherits LayoutComponentBase
+
+<div class="layout-root">
+    <header class="hero">
+        <div class="auth-dropdown">
+            <button type="button" class="auth-trigger" @onclick="ToggleAuthMenu">
+                Login
+            </button>
+
+            @if (IsAuthMenuOpen)
+            {
+                <div class="auth-menu">
+                    <p class="auth-status">Status: @(IsLoggedIn ? "Logged in" : "Guest")</p>
+                    <button type="button" class="auth-action" @onclick="ToggleLoginStatus">
+                        @(IsLoggedIn ? "Logout" : "Login")
+                    </button>
+                </div>
+            }
+        </div>
+
+        <div class="logo-row">
+            <img class="logo-side" src="/images/logo.png" alt="Popcorn logo" />
+        </div>
+
+        <p class="tagline">It's time for popcorn! Find your next movie here.</p>
+
+        <nav class="hero-nav">
+            <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
+            <NavLink href="watchlist">Watchlist</NavLink>
+        </nav>
+
+    </header>
+
+    <main class="page-body">
+        @Body
+    </main>
+
+    @if (!IsInteractive)
+    {
+        <div class="ui-film" aria-hidden="true"></div>
+    }
+
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private bool IsInteractive { get; set; }
+    private bool IsAuthMenuOpen { get; set; }
+    private bool IsLoggedIn { get; set; }
+
+    private void ToggleAuthMenu() => IsAuthMenuOpen = !IsAuthMenuOpen;
+
+    private void ToggleLoginStatus()
+    {
+        IsLoggedIn = !IsLoggedIn;
+        IsAuthMenuOpen = false;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (!firstRender || IsInteractive)
+        {
+            return;
+        }
+
+        IsInteractive = true;
+        StateHasChanged();
+    }
+}

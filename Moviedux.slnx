@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Moviedux.Web/Moviedux.Web.Client/Moviedux.Web.Client.csproj" />
+  <Project Path="Moviedux.Web/Moviedux.Web/Moviedux.Web.csproj" />
+</Solution>

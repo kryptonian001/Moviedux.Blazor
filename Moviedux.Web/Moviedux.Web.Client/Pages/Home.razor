@@ -1,0 +1,111 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<section>
+    <div class="search-row">
+        <input type="search"
+               placeholder="Search movies..."
+               @bind="SearchText"
+               @bind:event="oninput" />
+    </div>
+
+    <div class="filter-row">
+        <span class="filter-pill">
+            <label>
+                Genre
+                <select class="filter-box" @bind="SelectedGenre">
+                    <option value="All Genres">All Genres</option>
+                    @foreach (var genre in AvailableGenres)
+                    {
+                        <option value="@genre">@genre</option>
+                    }
+                </select>
+            </label>
+        </span>
+        
+        <span class="filter-pill">
+            <label>
+                Rating
+                <select class="filter-box" @bind="SelectedRating">
+                    <option value="All">All</option>
+                    @foreach (var rating in AvailableRatings)
+                    {
+                        <option value="@rating">@rating</option>
+                    }
+                </select>
+            </label>
+        </span>
+
+    </div>
+</section>
+
+<section class="movies-grid">
+    @foreach (var movie in FilteredMovies)
+    {
+        <article class="movie-card">
+            <img src="@movie.ImageUrl" alt="@movie.Title" />
+            <div class="meta">
+                <h3>@movie.Title</h3>
+                <div class="meta-row">
+                    <p class="genre">@movie.Genre</p>
+                    <span class="rating-pill @(movie.Rating >= 8 ? "good" : "mid")">@movie.Rating.ToString("0.0")</span>
+                </div>
+                <button type="button" class="watchlist-btn">
+                    <span class="watchlist-dot" aria-hidden="true"></span>
+                    <span class="watchlist-label">Add to Watchlist</span>
+                </button>
+            </div>
+        </article>
+    }
+</section>
+
+@code {
+    private string _searchText = string.Empty;
+    private string _selectedGenre = "All Genres";
+    private string _selectedRating = "All";
+
+    private string SearchText
+    {
+        get => _searchText;
+        set => _searchText = value;
+    }
+
+    private string SelectedGenre
+    {
+        get => _selectedGenre;
+        set => _selectedGenre = value;
+    }
+
+    private string SelectedRating
+    {
+        get => _selectedRating;
+        set => _selectedRating = value;
+    }
+
+    private static readonly List<MovieItem> Movies =
+    [
+        new("Fury's Flight", "action", 9.8, "/images/movies/1.jpg"),
+        new("Path of the Forgotten", "action", 7.2, "/images/movies/2.jpg"),
+        new("Nightmare's Threshold", "horror", 1.7, "/images/movies/3.jpg"),
+        new("Eternal Hunt", "fantasy", 7.5, "/images/movies/4.jpg"),
+        new("Legacy of the Void", "action", 8.5, "/images/movies/5.jpg"),
+        new("Shadows Crescent", "horror", 7.5, "/images/movies/6.jpg")
+    ];
+
+    private IEnumerable<string> AvailableGenres =>
+        Movies.Select(m => m.Genre).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x);
+
+    private static readonly List<string> AvailableRatings = ["Good", "Ok", "Bad"];
+
+    private IEnumerable<MovieItem> FilteredMovies =>
+        Movies.Where(m =>
+            (string.IsNullOrWhiteSpace(SearchText) || m.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase)) &&
+            (SelectedGenre == "All Genres" || string.Equals(m.Genre, SelectedGenre, StringComparison.OrdinalIgnoreCase)) &&
+            (SelectedRating == "All" || GetBucket(m) == SelectedRating));
+
+    private static string GetBucket(MovieItem m) =>
+        m.Rating >= 8 ? "Good" : m.Rating >= 6 ? "Ok" : "Bad";
+
+    private sealed record MovieItem(string Title, string Genre, double Rating, string ImageUrl);
+}
