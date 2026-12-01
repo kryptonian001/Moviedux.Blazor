@@ -1,0 +1,21 @@
+@page "/logout"
+
+<PageTitle>Logout</PageTitle>
+
+<section class="auth-page">
+    <h1>Logout</h1>
+    <AuthorizeView>
+        <Authorized>
+            <p>Are you sure you want to log out?</p>
+            <form method="post" action="/account/logout">
+                <AntiforgeryToken />
+                <button type="submit" class="auth-page-button">Logout</button>
+            </form>
+            <a class="auth-page-link" href="/">Cancel</a>
+        </Authorized>
+        <NotAuthorized>
+            <p>You are not logged in.</p>
+            <a class="auth-page-link" href="/login">Go to login</a>
+        </NotAuthorized>
+    </AuthorizeView>
+</section>

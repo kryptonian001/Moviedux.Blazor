@@ -1,3 +1,95 @@
+.auth-dropdown {
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-align: right;
+}
+
+.auth-trigger {
+    display: inline-block;
+    border: 1px solid #d7d7d7;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font-weight: 700;
+    padding: .45rem 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .22);
+    text-decoration: none;
+}
+
+.welcome-message {
+    display: block;
+    margin-bottom: .4rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.auth-menu {
+    margin-top: .45rem;
+    min-width: 170px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+    padding: .65rem;
+}
+
+.auth-status {
+    margin: 0 0 .55rem;
+    color: #333;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.auth-action {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: #101820;
+    color: #fff;
+    font-weight: 700;
+    padding: .4rem .6rem;
+}
+
+.logo-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.logo-side {
+    display: block;
+    width: min(560px, 90vw);
+    height: auto;
+    margin: 0 auto;
+}
+
+.tagline {
+    margin: .8rem 0 1.5rem;
+    color: #b3b3b3;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.hero-nav {
+    display: inline-flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    height: 42px;
+}
+
+    .hero-nav ::deep a {
+        text-decoration: none;
+        font-weight: 700;
+        color: #333;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 999px;
+        padding: .6rem 1.4rem;
+        box-shadow: 0 6px 10px rgba(0,0,0,.18);
+    }
+
 .navbar-toggler {
     appearance: none;
     cursor: pointer;

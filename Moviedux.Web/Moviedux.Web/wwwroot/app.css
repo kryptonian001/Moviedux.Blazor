@@ -4,6 +4,30 @@ html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
+.auth-page {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    text-align: center;
+}
+
+.auth-page-button {
+    border: 0;
+    border-radius: 999px;
+    background: #101820;
+    color: #fff;
+    font-weight: 700;
+    padding: .6rem 1.4rem;
+}
+
+.auth-page-link {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
 a, .btn-link {
     color: #006bb7;
 }
